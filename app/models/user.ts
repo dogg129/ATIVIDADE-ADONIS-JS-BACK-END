@@ -9,10 +9,12 @@ export default class User extends compose(UserSchema, withAuthFinder(hash)) {
   declare currentAccessToken?: AccessToken
 
   get initials() {
-    const [first, last] = this.fullName ? this.fullName.split(' ') : this.email.split('@')
+    const [first, last] = this.name ? this.name.split(' ') : this.email.split('@')
+
     if (first && last) {
       return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase()
     }
+
     return `${first.slice(0, 2)}`.toUpperCase()
   }
 }
